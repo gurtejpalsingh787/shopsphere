@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere - Your Product Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px;
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .product h3 {
+            margin: 10px 0;
+        }
+
+        .product button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .product button:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to ShopSphere</h1>
+        <p>Your one-stop shop for amazing products!</p>
+    </header>
+
+    <div class="products">
+        <!-- Product 1 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/250" alt="Product 1">
+            <h3>Product Name 1</h3>
+            <p>₹499</p>
+            <button id="pay-button-1">Buy with Razorpay</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/250" alt="Product 2">
+            <h3>Product Name 2</h3>
+            <p>₹799</p>
+            <button id="pay-button-2">Buy with Razorpay</button>
+        </div>
+
+        <!-- Add more products here -->
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ShopSphere. All rights reserved.</p>
+    </footer>
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        // Product 1 Payment
+        var options1 = {
+            "key": "YOUR_KEY_ID", // Replace with your Razorpay Key ID
+            "amount": 49900, // ₹499 in paise
+            "currency": "INR",
+            "name": "ShopSphere",
+            "description": "Product Name 1",
+            "handler": function(response){
+                alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+            },
+            "prefill": {
+                "name": "",
+                "email": "",
+                "contact": ""
+            },
+            "theme": {
+                "color": "#4CAF50"
+            }
+        };
+        var rzp1 = new Razorpay(options1);
+        document.getElementById('pay-button-1').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+
+        // Product 2 Payment
+        var options2 = {
+            "key": "YOUR_KEY_ID", // Replace with your Razorpay Key ID
+            "amount": 79900, // ₹799 in paise
+            "currency": "INR",
+            "name": "ShopSphere",
+            "description": "Product Name 2",
+            "handler": function(response){
+                alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+            },
+            "prefill": {
+                "name": "",
+                "email": "",
+                "contact": ""
+            },
+            "theme": {
+                "color": "#4CAF50"
+            }
+        };
+        var rzp2 = new Razorpay(options2);
+        document.getElementById('pay-button-2').onclick = function(e){
+            rzp2.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>
